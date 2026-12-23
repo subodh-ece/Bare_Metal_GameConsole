@@ -32,10 +32,10 @@ void I2C_WriteByte(uint8_t dev_addr, uint8_t reg_addr, uint8_t data){
 	(void)I2C1->SR1;
 	(void)I2C1->SR2;
 
-	while(!(I2C1->Sr1 & (1U << 7)));
+	while(!(I2C1->SR1 & (1U << 7)));
 	I2C1->DR = reg_addr;
 
-	while(!(I2C1->Sr1 & (1U << 7)));
+	while(!(I2C1->SR1 & (1U << 7)));
 	I2C1->DR = data;
 
 	while(!(I2C1->SR1 & (1U << 2)));

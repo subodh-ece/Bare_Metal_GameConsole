@@ -1,5 +1,6 @@
 #include "gpio_driver.h"
 #include "i2c_driver.h"
+#include "ssd1306.h"
 void delay_ms(uint32_t ms);
 int main(){
 
@@ -36,6 +37,8 @@ int main(){
 	GPIOB->AFR[1] &= ~((0xFU << 0) | (0XFU << 4));
 	GPIOB->AFR[1] |= (4U << 0) | (4U << 4);
 I2C_Init();
+SSD1306_Init();
+SSD1306_Fill(0xFF);
 	while(1){
 		if ( !(GPIOA->IDR & (1U << 0)) || !(GPIOA->IDR & (1U << 1)) ) {
 					GPIOA->BSRR = (1U << 5);        /* LED ON */

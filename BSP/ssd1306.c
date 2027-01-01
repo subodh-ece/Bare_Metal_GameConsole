@@ -47,7 +47,7 @@ void SSD1306_Fill(uint8_t pattern){
 }
 
 void SSD1306_ClearBuffer(){
-	for(uint16_t i ; i <=1023;i++){
+	for(uint16_t i=0 ; i <=1023;i++){
 		framebuffer[i] = 0x00;
 	}
 }
